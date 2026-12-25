@@ -138,8 +138,8 @@ pebble sdk install latest
 
 ### 4. Clone and compile Cadence
 ```bash
-git clone https://github.com/Vimlopop/PebbleRoutines.git
-cd PebbleRoutines
+git clone https://github.com/Vimlopop/Cadence.git
+cd Cadence
 pebble build
 ```
 Your compiled `.pbw` file will be saved inside the `build/` folder.
