@@ -1,4 +1,4 @@
-/* PebbleRoutines offline mobile configuration page generator (pure ES5). */
+/* Cadence offline mobile configuration page generator (pure ES5). */
 
 function safeJsonForScript(obj) {
   return JSON.stringify(obj)
@@ -284,10 +284,10 @@ function buildConfigHtml(initialConfig) {
     '<html><head>',
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">',
-    '<title>PebbleRoutines Settings</title>',
+    '<title>Cadence Settings</title>',
     '<style>' + css + '</style>',
     '</head><body>',
-    '<div class="hdr"><h1>PebbleRoutines</h1>',
+    '<div class="hdr"><h1>Cadence</h1>',
     '<p>Build daily habits &amp; auto-start routines. Saved settings sync right to your watch.</p></div>',
     '<div class="wrap">',
     '<div id="errBox" class="err"></div>',

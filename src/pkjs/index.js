@@ -1,4 +1,4 @@
-/* PebbleRoutines PebbleKit JS companion logic (pure ES5). */
+/* Cadence PebbleKit JS companion logic (pure ES5). */
 
 var keys = require('message_keys');
 var configPage = require('./config_page');
@@ -184,7 +184,7 @@ function sendConfigToWatch(cfg) {
     if (idx >= queue.length) {
       syncInFlight = false;
       setPendingSync(false);
-      console.log('PebbleRoutines sync complete (' + queue.length + ' messages)');
+      console.log('Cadence sync complete (' + queue.length + ' messages)');
       return;
     }
 
@@ -203,7 +203,7 @@ function sendConfigToWatch(cfg) {
         } else {
           syncInFlight = false;
           setPendingSync(true);
-          console.log('PebbleRoutines sync paused; will retry when watch connects');
+          console.log('Cadence sync paused; will retry when watch connects');
         }
       }
     );
@@ -213,7 +213,7 @@ function sendConfigToWatch(cfg) {
 }
 
 Pebble.addEventListener('ready', function() {
-  console.log('PebbleRoutines PKJS ready');
+  console.log('Cadence PKJS ready');
   if (isPendingSync()) {
     sendConfigToWatch(loadConfig());
   }

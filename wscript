@@ -1,5 +1,5 @@
 #
-# PebbleRoutines Waf build script
+# Cadence Waf build script
 #
 
 top = '.'

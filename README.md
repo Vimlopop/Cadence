@@ -1,4 +1,4 @@
-# PebbleRoutines
+# Cadence
 
 A clean, colorful **habit & daily routine app for Pebble Time 2** (`emery`, 200×228), also compatible with **Pebble Time / Time Steel** (`basalt`, 144×168).
 
@@ -27,47 +27,47 @@ A clean, colorful **habit & daily routine app for Pebble Time 2** (`emery`, 200�
 
 A Pebble app file ends in **`.pbw`**. You just need to **get the `.pbw` file** and **open it with the Pebble app on your phone**.
 
-### Step 1: Get the `PebbleRoutines.pbw` file
+### Step 1: Get the `Cadence.pbw` file
 
 Either download the latest release directly or jump down to **[Compile from Source on Linux (Fedora)](#compiling-from-source-on-linux-fedora)** below.
 
 ---
 
-### Step 2: Install `PebbleRoutines.pbw` onto your watch
+### Step 2: Install `Cadence.pbw` onto your watch
 
 Make sure your Pebble Time 2 is paired and connected to your phone first.
 
 #### On iPhone / iPad (iOS)
-1. Save **`PebbleRoutines.pbw`** into the **Files** app (for example, by downloading it in Safari or AirDropping it from your computer).
-2. Open the **Files** app and find `PebbleRoutines.pbw`.
+1. Save **`Cadence.pbw`** into the **Files** app (for example, by downloading it in Safari or AirDropping it from your computer).
+2. Open the **Files** app and find `Cadence.pbw`.
 3. Tap (or long-press) the file and tap the **Share** button (the square with an arrow pointing up).
 4. Pick the **Pebble** app from the row of apps.
    - *Don't see Pebble?* Scroll right, tap **More**, and turn on **Pebble**.
-5. The Pebble app will open and ask if you want to install **PebbleRoutines**. Tap **Install**.
+5. The Pebble app will open and ask if you want to install **Cadence**. Tap **Install**.
 
 #### On Android
-1. Save **`PebbleRoutines.pbw`** to your phone's **Downloads** folder.
-2. Open your phone's **Files** app and tap `PebbleRoutines.pbw`.
+1. Save **`Cadence.pbw`** to your phone's **Downloads** folder.
+2. Open your phone's **Files** app and tap `Cadence.pbw`.
 3. When asked which app to open it with, choose **Pebble**.
 4. Tap **Install** when prompted.
-   - *Doesn't give you the option to open with Pebble?* That happens on some Android versions. Install the free **Sideload Helper by Rebble** app from the Google Play Store or F-Droid, then tap `PebbleRoutines.pbw` and open it with **Sideload Helper**. It hands the file straight to your Pebble app!
+   - *Doesn't give you the option to open with Pebble?* That happens on some Android versions. Install the free **Sideload Helper by Rebble** app from the Google Play Store or F-Droid, then tap `Cadence.pbw` and open it with **Sideload Helper**. It hands the file straight to your Pebble app!
 
 #### From a Computer over Wi-Fi (Developer Connection alternative)
 If mobile file sharing ever acts up, you can push the `.pbw` straight from a computer using `pebble-tool`:
 1. In your phone's Pebble app, open **Settings** → turn on **Developer Mode** → turn on **Developer Connection** (note the phone's IP address shown there).
 2. On your computer (on the same Wi-Fi network), run:
    ```bash
-   pebble install --phone YOUR_PHONE_IP path/to/PebbleRoutines.pbw
+   pebble install --phone YOUR_PHONE_IP path/to/Cadence.pbw
    ```
-   *(Or if using a cloud pairing relay: `pebble install --cloudpebble path/to/PebbleRoutines.pbw`.)*
+   *(Or if using a cloud pairing relay: `pebble install --cloudpebble path/to/Cadence.pbw`.)*
 
 ---
 
 ## How to Configure Your Routines (From Your Phone)
 
 1. Open the **Pebble app** on your phone.
-2. Go to the **Apps** tab and find **PebbleRoutines**.
-3. Tap the **Settings gear icon** (⚙️) next to PebbleRoutines.
+2. Go to the **Apps** tab and find **Cadence**.
+3. Tap the **Settings gear icon** (⚙️) next to Cadence.
 4. Customize anything you like:
    - Tap a **Quick Add Template** button (`+ Morning`, `+ Deep Work`, `+ Workout`, `+ Evening`, `+ Custom`) to add a new routine in one tap.
    - Tap any routine card to expand and edit its **name**, **theme color**, **steps**, and **durations**.
@@ -91,7 +91,7 @@ On **Pebble Time 2** you can use either **touchscreen gestures** or the **physic
 | **SELECT** (hold) | - | Quickly toggle **Auto-start ON / OFF** for that routine |
 
 ### Auto-Start Wakeup Screen
-When a scheduled time arrives (or a snooze ends), PebbleRoutines opens automatically and buzzes gently:
+When a scheduled time arrives (or a snooze ends), Cadence opens automatically and buzzes gently:
 | Button | Touch (Time 2) | Action |
 |---|---|---|
 | **UP** | Tap **Skip** / swipe right | **Skip** (dismiss for today) |
@@ -115,7 +115,7 @@ When a scheduled time arrives (or a snooze ends), PebbleRoutines opens automatic
 
 ## Compiling from Source on Linux (Fedora)
 
-If you want to build `PebbleRoutines.pbw` yourself or tweak the code on **Fedora**, follow these steps:
+If you want to build `Cadence.pbw` yourself or tweak the code on **Fedora**, follow these steps:
 
 ### 1. Install system dependencies
 ```bash
@@ -136,7 +136,7 @@ pebble sdk install latest
 ```
 *(`--python 3.13` ensures compatibility on newer Fedora releases that ship Python 3.14 by default.)*
 
-### 4. Clone and compile PebbleRoutines
+### 4. Clone and compile Cadence
 ```bash
 git clone https://github.com/Vimlopop/PebbleRoutines.git
 cd PebbleRoutines
@@ -159,12 +159,12 @@ Your compiled `.pbw` file will be saved inside the `build/` folder.
 ## Troubleshooting FAQ
 
 - **I tapped `Save & Sync to Watch`, but my watch didn't update yet.**
-  Make sure your watch is connected over Bluetooth. Your phone saves your settings automatically and marks them as pending, the next time you open **PebbleRoutines** on your watch, it sends **`WATCH_READY`** and your phone automatically syncs the saved changes!
+  Make sure your watch is connected over Bluetooth. Your phone saves your settings automatically and marks them as pending, the next time you open **Cadence** on your watch, it sends **`WATCH_READY`** and your phone automatically syncs the saved changes!
 
 - **My auto-start didn't fire right after I saved.**
   Pebble requires scheduled wakeups to be at least ~30–45 seconds in the future. If you set the time to the exact current minute, it will schedule for the next selected day. Also check that at least one day pill is highlighted in blue.
 
-- **Can I still use PebbleRoutines if my phone is offline or in airplane mode?**
+- **Can I still use Cadence if my phone is offline or in airplane mode?**
   Yes! Once synced, all routines, timers, streaks, and auto-start wakeups live directly on the watch. Even the phone settings page is built into the app and needs zero internet access.
 
 - **Why is there a limit of 6 routines and 10 steps each?**
@@ -174,7 +174,7 @@ Your compiled `.pbw` file will be saved inside the `build/` folder.
   No! As long as you edit an existing routine (instead of deleting it and recreating it), its streak and completion history stay intact.
 
 - **The Android app won't open the `.pbw` file.**
-  Install **Sideload Helper by Rebble** from Google Play or F-Droid and open `PebbleRoutines.pbw` with it.
+  Install **Sideload Helper by Rebble** from Google Play or F-Droid and open `Cadence.pbw` with it.
 
 ---
 

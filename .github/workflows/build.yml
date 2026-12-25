@@ -1,4 +1,4 @@
-name: Build PebbleRoutines
+name: Build Cadence
 
 on:
   push:
@@ -49,14 +49,14 @@ jobs:
           pebble build
           ls -la build/
           for f in build/*.pbw; do
-            if [ "$f" != "build/PebbleRoutines.pbw" ]; then
-              cp "$f" build/PebbleRoutines.pbw
+            if [ "$f" != "build/Cadence.pbw" ]; then
+              cp "$f" build/Cadence.pbw
             fi
             break
           done
 
-      - name: Upload PebbleRoutines.pbw artifact
+      - name: Upload Cadence.pbw artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PebbleRoutines-pbw
-          path: build/PebbleRoutines.pbw
+          name: Cadence-pbw
+          path: build/Cadence.pbw

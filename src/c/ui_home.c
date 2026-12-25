@@ -69,7 +69,7 @@ static void prv_header_update(Layer *layer, GContext *ctx) {
 
   graphics_context_set_text_color(ctx, GColorWhite);
   graphics_draw_text(ctx,
-                     "Routines",
+                     "Cadence",
                      fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD),
                      GRect(10, (bounds.size.h - 22) / 2 - 2, bounds.size.w - 78, 22),
                      GTextOverflowModeTrailingEllipsis,
