@@ -199,7 +199,7 @@ static void prv_handle_sync_commit(void) {
   }
 
   model_replace_routines(compact, out_count);
-  wakeup_mgr_reschedule_all();
+  wakeup_mgr_reschedule_all(false);
   vibes_short_pulse();
 
   APP_LOG(APP_LOG_LEVEL_INFO, "Sync committed: %d routines", (int)out_count);

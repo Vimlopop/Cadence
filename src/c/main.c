@@ -7,7 +7,14 @@
 
 static void prv_on_sync_complete(uint8_t routine_count) {
   (void)routine_count;
-  ui_home_refresh("Synced from phone!");
+  char wbuf[20];
+  if (wakeup_mgr_format_next(wbuf, sizeof(wbuf))) {
+    char toast[28];
+    snprintf(toast, sizeof(toast), "Synced! %s", wbuf);
+    ui_home_refresh(toast);
+  } else {
+    ui_home_refresh("Synced from phone!");
+  }
 }
 
 static void prv_wakeup_handler(WakeupId id, int32_t cookie) {
@@ -15,7 +22,7 @@ static void prv_wakeup_handler(WakeupId id, int32_t cookie) {
   uint8_t idx = 0;
   bool is_snooze = false;
   bool valid = wakeup_mgr_parse_cookie(cookie, &idx, &is_snooze);
-  wakeup_mgr_reschedule_all();
+  wakeup_mgr_reschedule_all(true);
   if (valid) {
     ui_wakeup_push(idx, is_snooze);
   }
@@ -29,21 +36,22 @@ static void prv_init(void) {
   comms_init(prv_on_sync_complete);
   wakeup_service_subscribe(prv_wakeup_handler);
 
-  ui_home_push();
+  bool is_wakeup = (launch_reason() == APP_LAUNCH_WAKEUP);
+  ui_home_push(!is_wakeup);
 
-  if (launch_reason() == APP_LAUNCH_WAKEUP) {
+  if (is_wakeup) {
     WakeupId wid = 0;
     int32_t cookie = 0;
     bool got = wakeup_get_launch_event(&wid, &cookie);
     uint8_t idx = 0;
     bool is_snooze = false;
     bool valid = got && wakeup_mgr_parse_cookie(cookie, &idx, &is_snooze);
-    wakeup_mgr_reschedule_all();
+    wakeup_mgr_reschedule_all(true);
     if (valid) {
       ui_wakeup_push(idx, is_snooze);
     }
   } else {
-    wakeup_mgr_reschedule_all();
+    wakeup_mgr_reschedule_all(false);
   }
 
   comms_send_watch_ready();

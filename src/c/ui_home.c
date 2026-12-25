@@ -285,10 +285,19 @@ static void prv_menu_select_long_click(MenuLayer *menu_layer, MenuIndex *cell_in
     r->days_mask = 0x7F;
   }
   model_save_routines();
-  wakeup_mgr_reschedule_all();
+  wakeup_mgr_reschedule_all(false);
   vibes_short_pulse();
   menu_layer_reload_data(menu_layer);
-  prv_show_toast(r->auto_start ? "Auto-start ON" : "Auto-start OFF");
+  if (r->auto_start) {
+    char toast[28];
+    if (wakeup_mgr_format_next(toast, sizeof(toast))) {
+      prv_show_toast(toast);
+    } else {
+      prv_show_toast("Auto-start ON");
+    }
+  } else {
+    prv_show_toast("Auto-start OFF");
+  }
 }
 
 static void prv_window_load(Window *window) {
@@ -358,7 +367,7 @@ static void prv_window_unload(Window *window) {
   s_window = NULL;
 }
 
-void ui_home_push(void) {
+void ui_home_push(bool animated) {
   if (s_window) {
     return;
   }
@@ -369,7 +378,7 @@ void ui_home_push(void) {
     .appear = prv_window_appear,
     .unload = prv_window_unload,
   });
-  window_stack_push(s_window, true);
+  window_stack_push(s_window, animated);
 }
 
 void ui_home_refresh(const char *toast_msg) {
