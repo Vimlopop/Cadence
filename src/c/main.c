@@ -23,6 +23,9 @@ static void prv_wakeup_handler(WakeupId id, int32_t cookie) {
 
 static void prv_init(void) {
   model_load();
+#if defined(PBL_TOUCH)
+  app_touch_navigation_enable(true);
+#endif
   comms_init(prv_on_sync_complete);
   wakeup_service_subscribe(prv_wakeup_handler);
 

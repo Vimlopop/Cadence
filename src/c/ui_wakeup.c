@@ -199,9 +199,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                      NULL);
 }
 
-static void prv_select_click(ClickRecognizerRef rec, void *ctx) {
-  (void)rec;
-  (void)ctx;
+static void prv_start_routine(void) {
   if (s_snoozed) {
     return;
   }
@@ -210,18 +208,7 @@ static void prv_select_click(ClickRecognizerRef rec, void *ctx) {
   ui_runner_push(idx);
 }
 
-static void prv_up_click(ClickRecognizerRef rec, void *ctx) {
-  (void)rec;
-  (void)ctx;
-  if (s_snoozed) {
-    return;
-  }
-  window_stack_pop(true);
-}
-
-static void prv_down_click(ClickRecognizerRef rec, void *ctx) {
-  (void)rec;
-  (void)ctx;
+static void prv_trigger_snooze(void) {
   if (s_snoozed) {
     return;
   }
@@ -237,6 +224,74 @@ static void prv_down_click(ClickRecognizerRef rec, void *ctx) {
   s_close_timer = app_timer_register(1200, prv_close_timer_cb, NULL);
 }
 
+static void prv_select_click(ClickRecognizerRef rec, void *ctx) {
+  (void)rec;
+  (void)ctx;
+  prv_start_routine();
+}
+
+static void prv_up_click(ClickRecognizerRef rec, void *ctx) {
+  (void)rec;
+  (void)ctx;
+  if (s_snoozed) {
+    return;
+  }
+  window_stack_pop(true);
+}
+
+static void prv_down_click(ClickRecognizerRef rec, void *ctx) {
+  (void)rec;
+  (void)ctx;
+  prv_trigger_snooze();
+}
+
+#if defined(PBL_TOUCH)
+static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event, void *user_data) {
+  (void)user_data;
+  if (event != RecognizerEvent_Completed || s_snoozed || !s_window) {
+    return;
+  }
+  GPoint pt = tap_recognizer_get_tap_point(recognizer);
+  GRect bounds = layer_get_bounds(window_get_root_layer(s_window));
+  int split_y = (bounds.size.h * 47) / 100;
+  int bot_h = bounds.size.h - split_y;
+#if PBL_DISPLAY_WIDTH >= 200
+  int legend_w = 60;
+#else
+  int legend_w = 48;
+#endif
+
+  if (pt.y >= split_y && pt.x >= bounds.size.w - legend_w - 8) {
+    int rel_y = pt.y - split_y;
+    if (rel_y < bot_h / 3) {
+      window_stack_pop(true);
+    } else if (rel_y < (bot_h * 2) / 3) {
+      prv_start_routine();
+    } else {
+      prv_trigger_snooze();
+    }
+  } else {
+    prv_start_routine();
+  }
+}
+
+static void prv_swipe_handler(const Recognizer *recognizer, RecognizerEvent event,
+                              void *user_data) {
+  (void)user_data;
+  if (event != RecognizerEvent_Completed || s_snoozed) {
+    return;
+  }
+  SwipeDirection dir = swipe_recognizer_get_direction(recognizer);
+  if (dir == SwipeDirection_Left) {
+    prv_start_routine();
+  } else if (dir == SwipeDirection_Down) {
+    prv_trigger_snooze();
+  } else if (dir == SwipeDirection_Right) {
+    window_stack_pop(true);
+  }
+}
+#endif
+
 static void prv_click_config(void *ctx) {
   (void)ctx;
   window_single_click_subscribe(BUTTON_ID_SELECT, prv_select_click);
@@ -251,6 +306,17 @@ static void prv_window_load(Window *window) {
   s_canvas = layer_create(bounds);
   layer_set_update_proc(s_canvas, prv_canvas_update);
   layer_add_child(root, s_canvas);
+
+#if defined(PBL_TOUCH)
+  if (touch_service_is_enabled()) {
+    window_set_touch_bridge_disabled(window, true);
+    window_attach_recognizer(window, tap_recognizer_create(prv_tap_handler, NULL));
+    window_attach_recognizer(
+        window,
+        swipe_recognizer_create(prv_swipe_handler, NULL,
+                                SwipeDirection_Left | SwipeDirection_Right | SwipeDirection_Down));
+  }
+#endif
 
   static const uint32_t wake_segments[] = { 120, 80, 120, 80, 200 };
   VibePattern pat = {

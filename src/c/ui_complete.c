@@ -129,8 +129,15 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
 
 #if PBL_DISPLAY_WIDTH >= 200
   graphics_context_set_text_color(ctx, PBL_IF_COLOR_ELSE(GColorDarkGray, GColorBlack));
+#if defined(PBL_TOUCH)
+  const char *close_hint = touch_service_is_enabled()
+                               ? "Tap or SELECT to finish"
+                               : "Press SELECT to finish";
+#else
+  const char *close_hint = "Press SELECT to finish";
+#endif
   graphics_draw_text(ctx,
-                     "Press SELECT to finish",
+                     close_hint,
                      fonts_get_system_font(FONT_KEY_GOTHIC_14),
                      GRect(8, bounds.size.h - 22, bounds.size.w - 16, 18),
                      GTextOverflowModeFill,
@@ -139,12 +146,35 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
 #endif
 }
 
-static void prv_close(ClickRecognizerRef rec, void *ctx) {
-  (void)rec;
-  (void)ctx;
+static void prv_dismiss(void) {
   window_stack_pop(true);
   ui_home_refresh(NULL);
 }
+
+static void prv_close(ClickRecognizerRef rec, void *ctx) {
+  (void)rec;
+  (void)ctx;
+  prv_dismiss();
+}
+
+#if defined(PBL_TOUCH)
+static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event, void *user_data) {
+  (void)recognizer;
+  (void)user_data;
+  if (event == RecognizerEvent_Completed) {
+    prv_dismiss();
+  }
+}
+
+static void prv_swipe_handler(const Recognizer *recognizer, RecognizerEvent event,
+                              void *user_data) {
+  (void)user_data;
+  if (event == RecognizerEvent_Completed &&
+      swipe_recognizer_get_direction(recognizer) == SwipeDirection_Right) {
+    prv_dismiss();
+  }
+}
+#endif
 
 static void prv_click_config(void *ctx) {
   (void)ctx;
@@ -171,6 +201,15 @@ static void prv_window_load(Window *window) {
   };
   vibes_enqueue_custom_pattern(pat);
   light_enable_interaction();
+
+#if defined(PBL_TOUCH)
+  if (touch_service_is_enabled()) {
+    window_set_touch_bridge_disabled(window, true);
+    window_attach_recognizer(window, tap_recognizer_create(prv_tap_handler, NULL));
+    window_attach_recognizer(
+        window, swipe_recognizer_create(prv_swipe_handler, NULL, SwipeDirection_Right));
+  }
+#endif
 }
 
 static void prv_window_unload(Window *window) {

@@ -397,15 +397,29 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
     status_text = "+1 min added";
     status_color = PBL_IF_COLOR_ELSE(GColorCobaltBlue, GColorBlack);
   } else if (s_step_duration == 0) {
+#if defined(PBL_TOUCH)
+    status_text = touch_service_is_enabled() ? "Tap check or SELECT" : "Press SELECT when done";
+#else
     status_text = "Press SELECT when done";
+#endif
   } else if (s_timer_done) {
+#if defined(PBL_TOUCH)
+    status_text = r->auto_advance
+                      ? "Next step..."
+                      : (touch_service_is_enabled() ? "Done! Tap or SELECT" : "Done! Press SELECT");
+#else
     status_text = r->auto_advance ? "Next step..." : "Done! Press SELECT";
+#endif
     status_color = PBL_IF_COLOR_ELSE(GColorIslamicGreen, GColorBlack);
   } else if (s_paused) {
     status_text = "PAUSED";
     status_color = PBL_IF_COLOR_ELSE(GColorChromeYellow, GColorBlack);
   } else {
+#if defined(PBL_TOUCH)
+    status_text = touch_service_is_enabled() ? "Tap: pause | SEL: done" : "Hold SEL: +1m";
+#else
     status_text = "Hold SEL: +1m";
+#endif
   }
 
   graphics_context_set_text_color(ctx, status_color);
@@ -418,16 +432,12 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                      NULL);
 }
 
-static void prv_select_click(ClickRecognizerRef rec, void *ctx) {
-  (void)rec;
-  (void)ctx;
+static void prv_action_complete(void) {
   vibes_short_pulse();
   prv_advance_step(true);
 }
 
-static void prv_select_long_click(ClickRecognizerRef rec, void *ctx) {
-  (void)rec;
-  (void)ctx;
+static void prv_action_extend_1m(void) {
   if (s_step_duration == 0) {
     return;
   }
@@ -448,15 +458,39 @@ static void prv_select_long_click(ClickRecognizerRef rec, void *ctx) {
   }
 }
 
+static void prv_action_toggle_pause(void) {
+  if (s_step_duration == 0) {
+    return;
+  }
+  s_paused = !s_paused;
+  vibes_short_pulse();
+  if (s_canvas) {
+    layer_mark_dirty(s_canvas);
+  }
+}
+
+static void prv_action_skip(void) {
+  vibes_short_pulse();
+  prv_advance_step(false);
+}
+
+static void prv_select_click(ClickRecognizerRef rec, void *ctx) {
+  (void)rec;
+  (void)ctx;
+  prv_action_complete();
+}
+
+static void prv_select_long_click(ClickRecognizerRef rec, void *ctx) {
+  (void)rec;
+  (void)ctx;
+  prv_action_extend_1m();
+}
+
 static void prv_up_click(ClickRecognizerRef rec, void *ctx) {
   (void)rec;
   (void)ctx;
   if (s_step_duration > 0) {
-    s_paused = !s_paused;
-    vibes_short_pulse();
-    if (s_canvas) {
-      layer_mark_dirty(s_canvas);
-    }
+    prv_action_toggle_pause();
   } else {
     prv_go_prev_step();
   }
@@ -471,9 +505,67 @@ static void prv_up_long_click(ClickRecognizerRef rec, void *ctx) {
 static void prv_down_click(ClickRecognizerRef rec, void *ctx) {
   (void)rec;
   (void)ctx;
-  vibes_short_pulse();
-  prv_advance_step(false);
+  prv_action_skip();
 }
+
+#if defined(PBL_TOUCH)
+static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event, void *user_data) {
+  (void)user_data;
+  if (event != RecognizerEvent_Completed || !s_window) {
+    return;
+  }
+  GPoint pt = tap_recognizer_get_tap_point(recognizer);
+  GRect bounds = layer_get_bounds(window_get_root_layer(s_window));
+  int content_y = STATUS_BAR_LAYER_HEIGHT + RUN_HEADER_H;
+  int content_h = bounds.size.h - content_y;
+
+  if (pt.y < STATUS_BAR_LAYER_HEIGHT) {
+    return;
+  }
+  if (pt.x >= bounds.size.w - RUN_STRIP_W - 12) {
+    int rel_y = pt.y - content_y;
+    if (rel_y < content_h / 3) {
+      if (s_step_duration > 0) {
+        prv_action_toggle_pause();
+      } else {
+        prv_go_prev_step();
+      }
+    } else if (rel_y < (content_h * 2) / 3) {
+      prv_action_complete();
+    } else {
+      prv_action_skip();
+    }
+  } else {
+    if (s_step_duration == 0 || s_timer_done) {
+      prv_action_complete();
+    } else {
+      prv_action_toggle_pause();
+    }
+  }
+}
+
+static void prv_swipe_handler(const Recognizer *recognizer, RecognizerEvent event,
+                              void *user_data) {
+  (void)user_data;
+  if (event != RecognizerEvent_Completed) {
+    return;
+  }
+  SwipeDirection dir = swipe_recognizer_get_direction(recognizer);
+  if (dir == SwipeDirection_Left) {
+    prv_action_complete();
+  } else if (dir == SwipeDirection_Right) {
+    if (s_step_idx > 0) {
+      prv_go_prev_step();
+    } else {
+      window_stack_pop(true);
+    }
+  } else if (dir == SwipeDirection_Up) {
+    prv_action_extend_1m();
+  } else if (dir == SwipeDirection_Down) {
+    prv_action_skip();
+  }
+}
+#endif
 
 static void prv_click_config(void *ctx) {
   (void)ctx;
@@ -506,6 +598,18 @@ static void prv_window_load(Window *window) {
   layer_add_child(root, s_canvas);
 
   s_timer = app_timer_register(1000, prv_timer_tick, NULL);
+
+#if defined(PBL_TOUCH)
+  if (touch_service_is_enabled()) {
+    window_set_touch_bridge_disabled(window, true);
+    window_attach_recognizer(window, tap_recognizer_create(prv_tap_handler, NULL));
+    window_attach_recognizer(
+        window,
+        swipe_recognizer_create(
+            prv_swipe_handler, NULL,
+            SwipeDirection_Left | SwipeDirection_Right | SwipeDirection_Up | SwipeDirection_Down));
+  }
+#endif
 }
 
 static void prv_window_unload(Window *window) {

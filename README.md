@@ -6,6 +6,7 @@ A clean, colorful **habit & daily routine app for Pebble Time 2** (`emery`, 200�
 - **Automatic scheduled start** — wake up and your morning routine is already waiting on your wrist with a gentle buzz (plus a 5-minute **Snooze** option).
 - **Works 100% offline** — routines, timers, streaks, and the phone settings screen are all built right into the app. No account, no server, no subscription.
 - **Built for quick glances** — crisp progress rings, segmented step bar, color-coded routines, and daily streak tracking.
+- **Full touchscreen & button support** — tap, scroll, and swipe on Pebble Time 2 (`emery`), or use the physical buttons on any supported watch.
 
 ---
 
@@ -91,30 +92,35 @@ If mobile file sharing ever acts up, you can push the `.pbw` straight from a com
 
 ## Watch Controls Cheat Sheet
 
+On **Pebble Time 2** you can use either **touchscreen gestures** or the **physical buttons** — both work side by side!
+
 ### Home Screen (Routine List)
-| Button | Action |
-|---|---|
-| **UP / DOWN** | Scroll through routines |
-| **SELECT** (tap) | Start the selected routine |
-| **SELECT** (hold) | Quickly toggle **Auto-start ON / OFF** for that routine |
+| Button | Touch (Time 2) | Action |
+|---|---|---|
+| **UP / DOWN** | Scroll up / down | Browse routines |
+| **SELECT** (tap) | Tap a routine | Start the selected routine |
+| **SELECT** (hold) | — | Quickly toggle **Auto-start ON / OFF** for that routine |
 
 ### Auto-Start Wakeup Screen
 When a scheduled time arrives (or a snooze ends), PebbleRoutines opens automatically and buzzes gently:
-| Button | Action |
-|---|---|
-| **UP** | **Skip** (dismiss for today) |
-| **SELECT** | **Start** the routine right now |
-| **DOWN** | **Snooze** for 5 minutes |
+| Button | Touch (Time 2) | Action |
+|---|---|---|
+| **UP** | Tap **Skip** / swipe right | **Skip** (dismiss for today) |
+| **SELECT** | Tap **Start**, card, or swipe left | **Start** the routine right now |
+| **DOWN** | Tap **Snooze** / swipe down | **Snooze** for 5 minutes |
 
 ### During a Routine
-| Button | Action |
-|---|---|
-| **SELECT** (tap) | Mark current step **done** and advance |
-| **SELECT** (hold) | Add **+1 minute** to a timed step |
-| **UP** (tap) | **Pause / Resume** (timed step) or **Go back** (check-off step) |
-| **UP** (hold) | **Go back** to the previous step |
-| **DOWN** (tap) | **Skip** current step (doesn't count toward completion) |
-| **BACK** | Return to Home screen |
+| Button | Touch (Time 2) | Action |
+|---|---|---|
+| **SELECT** (tap) | Tap right-edge check, tap check-off circle, or swipe left | Mark current step **done** and advance |
+| **SELECT** (hold) | Swipe up | Add **+1 minute** to a timed step |
+| **UP** (tap) | Tap timer / top-right icon | **Pause / Resume** (timed step) or **Go back** (check-off step) |
+| **UP** (hold) | Swipe right | **Go back** to the previous step |
+| **DOWN** (tap) | Tap bottom-right icon / swipe down | **Skip** current step (doesn't count toward completion) |
+| **BACK** | Swipe right on first step | Return to Home screen |
+
+### Completion Screen
+- Press **SELECT** / **BACK**, **tap anywhere**, or **swipe right** to return to the Home screen.
 
 ---
 
