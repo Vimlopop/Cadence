@@ -1,12 +1,12 @@
 # PebbleRoutines
 
-A clean, colorful **habit & daily routine app for Pebble Time 2** (`emery`, 200×228) — also compatible with **Pebble Time / Time Steel** (`basalt`, 144×168).
+A clean, colorful **habit & daily routine app for Pebble Time 2** (`emery`, 200×228), also compatible with **Pebble Time / Time Steel** (`basalt`, 144×168).
 
-- **Configure everything on your phone** — no fiddling with watch buttons to type step names or set times.
-- **Automatic scheduled start** — wake up and your morning routine is already waiting on your wrist with a gentle buzz (plus a 5-minute **Snooze** option).
-- **Works 100% offline** — routines, timers, streaks, and the phone settings screen are all built right into the app. No account, no server, no subscription.
-- **Built for quick glances** — crisp progress rings, segmented step bar, color-coded routines, and daily streak tracking.
-- **Full touchscreen & button support** — tap, scroll, and swipe on Pebble Time 2 (`emery`), or use the physical buttons on any supported watch.
+- Configure everything on your phone
+- Automatic scheduled start
+- Works 100% offline*
+- Built for quick glances
+- Full touchscreen & button support
 
 ---
 
@@ -25,22 +25,11 @@ A clean, colorful **habit & daily routine app for Pebble Time 2** (`emery`, 200�
 
 ## How to Install on Your Pebble (Beginner Guide)
 
-Never installed a custom Pebble app before? Don't worry — it only takes a couple of minutes.
-
 A Pebble app file ends in **`.pbw`**. You just need to **get the `.pbw` file** and **open it with the Pebble app on your phone**.
 
 ### Step 1: Get the `PebbleRoutines.pbw` file
 
-#### Option A — Download the ready-made file (Easiest, no coding tools needed!)
-1. Open this repository on GitHub in your browser.
-2. Click the **Actions** tab near the top.
-3. Click the latest green checkmark run named **Build PebbleRoutines**.
-4. Scroll down to the **Artifacts** section and click **`PebbleRoutines-pbw`** to download a `.zip` file.
-5. Unzip that file — inside is **`PebbleRoutines.pbw`**.
-   *(Tip: doing this right on your phone saves you a step!)*
-
-#### Option B — Build it yourself from source (Optional, for developers)
-Want to compile locally on Linux (including Fedora) instead of downloading the pre-built file? Jump down to **[Compiling from Source on Linux (Fedora)](#compiling-from-source-on-linux-fedora)** below.
+Either download the latest release directly or jump down to **[Compile from Source on Linux (Fedora)](#compiling-from-source-on-linux-fedora)** below.
 
 ---
 
@@ -54,13 +43,13 @@ Make sure your Pebble Time 2 is paired and connected to your phone first.
 3. Tap (or long-press) the file and tap the **Share** button (the square with an arrow pointing up).
 4. Pick the **Pebble** app from the row of apps.
    - *Don't see Pebble?* Scroll right, tap **More**, and turn on **Pebble**.
-5. The Pebble app will open and ask if you want to install **PebbleRoutines**. Tap **Install** — done!
+5. The Pebble app will open and ask if you want to install **PebbleRoutines**. Tap **Install**.
 
 #### On Android
 1. Save **`PebbleRoutines.pbw`** to your phone's **Downloads** folder.
 2. Open your phone's **Files** app and tap `PebbleRoutines.pbw`.
 3. When asked which app to open it with, choose **Pebble**.
-4. Tap **Install** when prompted — done!
+4. Tap **Install** when prompted.
    - *Doesn't give you the option to open with Pebble?* That happens on some Android versions. Install the free **Sideload Helper by Rebble** app from the Google Play Store or F-Droid, then tap `PebbleRoutines.pbw` and open it with **Sideload Helper**. It hands the file straight to your Pebble app!
 
 #### From a Computer over Wi-Fi (Developer Connection alternative)
@@ -86,20 +75,20 @@ If mobile file sharing ever acts up, you can push the `.pbw` straight from a com
    - Optionally flip **Auto-advance when timer hits 00:00** ON for hands-free flow.
    - Use **▲ / ▼** to reorder routines or steps, and **×** to remove them.
 5. Tap **Save & Sync to Watch** at the bottom.
-   Your watch will vibrate briefly and show **`Synced from phone!`** — your new routines and auto-start schedule are live right away!
+   Your watch will vibrate briefly and show **`Synced from phone!`**, and your new routines and auto-start schedule should be live right away.
 
 ---
 
 ## Watch Controls Cheat Sheet
 
-On **Pebble Time 2** you can use either **touchscreen gestures** or the **physical buttons** — both work side by side!
+On **Pebble Time 2** you can use either **touchscreen gestures** or the **physical buttons**.
 
 ### Home Screen (Routine List)
 | Button | Touch (Time 2) | Action |
 |---|---|---|
 | **UP / DOWN** | Scroll up / down | Browse routines |
 | **SELECT** (tap) | Tap a routine | Start the selected routine |
-| **SELECT** (hold) | — | Quickly toggle **Auto-start ON / OFF** for that routine |
+| **SELECT** (hold) | - | Quickly toggle **Auto-start ON / OFF** for that routine |
 
 ### Auto-Start Wakeup Screen
 When a scheduled time arrives (or a snooze ends), PebbleRoutines opens automatically and buzzes gently:
@@ -170,7 +159,7 @@ Your compiled `.pbw` file will be saved inside the `build/` folder.
 ## Troubleshooting FAQ
 
 - **I tapped `Save & Sync to Watch`, but my watch didn't update yet.**
-  Make sure your watch is connected over Bluetooth. Your phone saves your settings automatically and marks them as pending — the next time you open **PebbleRoutines** on your watch, it sends **`WATCH_READY`** and your phone automatically syncs the saved changes!
+  Make sure your watch is connected over Bluetooth. Your phone saves your settings automatically and marks them as pending, the next time you open **PebbleRoutines** on your watch, it sends **`WATCH_READY`** and your phone automatically syncs the saved changes!
 
 - **My auto-start didn't fire right after I saved.**
   Pebble requires scheduled wakeups to be at least ~30–45 seconds in the future. If you set the time to the exact current minute, it will schedule for the next selected day. Also check that at least one day pill is highlighted in blue.
@@ -191,4 +180,4 @@ Your compiled `.pbw` file will be saved inside the `build/` folder.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+MIT License - see [LICENSE](LICENSE).
