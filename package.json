@@ -1,0 +1,40 @@
+{
+  "name": "pebble-routines",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Vimlopop",
+  "description": "Habit and daily routine builder for Pebble Time 2 with phone configuration and automatic scheduled start.",
+  "pebble": {
+    "displayName": "PebbleRoutines",
+    "uuid": "a7f3c912-4b8e-4d1a-9e2f-6c5b8a1d3e74",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "emery",
+      "basalt"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "capabilities": [
+      "configurable"
+    ],
+    "messageKeys": [
+      "MSG_TYPE",
+      "ROUTINE_COUNT",
+      "ROUTINE_INDEX",
+      "ROUTINE_ID",
+      "ROUTINE_NAME",
+      "ROUTINE_COLOR",
+      "ROUTINE_AUTO_START",
+      "ROUTINE_HOUR",
+      "ROUTINE_MIN",
+      "ROUTINE_DAYS",
+      "ROUTINE_AUTO_ADVANCE",
+      "ROUTINE_STEPS_PACKED"
+    ],
+    "resources": {
+      "media": []
+    }
+  }
+}

@@ -1,0 +1,9 @@
+build/
+node_modules/
+.waf*
+.lock-waf*
+*.pbw
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
