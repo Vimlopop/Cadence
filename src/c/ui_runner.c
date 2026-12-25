@@ -249,7 +249,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                      counter,
                      fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD),
                      GRect(bounds.size.w - 42, (RUN_HEADER_H - 18) / 2 - 1, 34, 18),
-                     GTextOverflowModeClip,
+                     GTextOverflowModeFill,
                      GTextAlignmentRight,
                      NULL);
 
@@ -379,7 +379,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                        fonts_get_system_font(RUN_TIMER_FONT),
                        GRect(ring_box.origin.x + 6, ring_cy - text_h / 2 - 2,
                              ring_box.size.w - 12, text_h),
-                       GTextOverflowModeClip,
+                       GTextOverflowModeFill,
                        GTextAlignmentCenter,
                        NULL);
   } else {

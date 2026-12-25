@@ -50,14 +50,14 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                        "Snoozed",
                        fonts_get_system_font(FONT_KEY_GOTHIC_28_BOLD),
                        GRect(10, bounds.size.h / 2 - 34, bounds.size.w - 20, 34),
-                       GTextOverflowModeClip,
+                       GTextOverflowModeFill,
                        GTextAlignmentCenter,
                        NULL);
     graphics_draw_text(ctx,
                        "See you in 5 min",
                        fonts_get_system_font(FONT_KEY_GOTHIC_18),
                        GRect(10, bounds.size.h / 2 + 4, bounds.size.w - 20, 26),
-                       GTextOverflowModeClip,
+                       GTextOverflowModeFill,
                        GTextAlignmentCenter,
                        NULL);
     return;
@@ -90,7 +90,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                      s_is_snooze ? "SNOOZE DONE" : "AUTO-START",
                      fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD),
                      GRect(8, label_y, bounds.size.w - 16, 18),
-                     GTextOverflowModeClip,
+                     GTextOverflowModeFill,
                      GTextAlignmentCenter,
                      NULL);
 
@@ -169,7 +169,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                      "Skip",
                      fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD),
                      GRect(div_x + 2, up_y, legend_w - 6, 18),
-                     GTextOverflowModeClip,
+                     GTextOverflowModeFill,
                      GTextAlignmentCenter,
                      NULL);
 
@@ -181,7 +181,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                      "Start",
                      fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD),
                      GRect(start_pill.origin.x, start_pill.origin.y + 3, start_pill.size.w, 18),
-                     GTextOverflowModeClip,
+                     GTextOverflowModeFill,
                      GTextAlignmentCenter,
                      NULL);
 
@@ -194,7 +194,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
 #endif
                      fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD),
                      GRect(div_x + 2, down_y, legend_w - 6, 18),
-                     GTextOverflowModeClip,
+                     GTextOverflowModeFill,
                      GTextAlignmentCenter,
                      NULL);
 }

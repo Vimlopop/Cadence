@@ -102,7 +102,7 @@ static void prv_header_update(Layer *layer, GContext *ctx) {
                      badge,
                      fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD),
                      GRect(pill.origin.x, pill.origin.y + (pill_h - 18) / 2 - 1, pill.size.w, 18),
-                     GTextOverflowModeClip,
+                     GTextOverflowModeFill,
                      GTextAlignmentCenter,
                      NULL);
 }

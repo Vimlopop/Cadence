@@ -62,7 +62,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                      heading,
                      fonts_get_system_font(head_font),
                      GRect(8, head_y, bounds.size.w - 16, 30),
-                     GTextOverflowModeClip,
+                     GTextOverflowModeFill,
                      GTextAlignmentCenter,
                      NULL);
   graphics_draw_text(ctx,
@@ -91,7 +91,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                      steps_str,
                      fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD),
                      GRect(10, info_y, bounds.size.w - 20, 22),
-                     GTextOverflowModeClip,
+                     GTextOverflowModeFill,
                      GTextAlignmentCenter,
                      NULL);
   graphics_context_set_text_color(ctx, PBL_IF_COLOR_ELSE(GColorDarkGray, GColorBlack));
@@ -99,7 +99,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                      time_str,
                      fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD),
                      GRect(10, info_y + 22, bounds.size.w - 20, 18),
-                     GTextOverflowModeClip,
+                     GTextOverflowModeFill,
                      GTextAlignmentCenter,
                      NULL);
 
@@ -133,7 +133,7 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
                      "Press SELECT to finish",
                      fonts_get_system_font(FONT_KEY_GOTHIC_14),
                      GRect(8, bounds.size.h - 22, bounds.size.w - 16, 18),
-                     GTextOverflowModeClip,
+                     GTextOverflowModeFill,
                      GTextAlignmentCenter,
                      NULL);
 #endif
