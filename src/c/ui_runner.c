@@ -509,8 +509,7 @@ static void prv_down_click(ClickRecognizerRef rec, void *ctx) {
 }
 
 #if defined(PBL_TOUCH)
-static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event, void *user_data) {
-  (void)user_data;
+static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event) {
   if (event != RecognizerEvent_Completed || !s_window) {
     return;
   }
@@ -544,9 +543,7 @@ static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event,
   }
 }
 
-static void prv_swipe_handler(const Recognizer *recognizer, RecognizerEvent event,
-                              void *user_data) {
-  (void)user_data;
+static void prv_swipe_handler(const Recognizer *recognizer, RecognizerEvent event) {
   if (event != RecognizerEvent_Completed) {
     return;
   }

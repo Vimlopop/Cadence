@@ -158,17 +158,14 @@ static void prv_close(ClickRecognizerRef rec, void *ctx) {
 }
 
 #if defined(PBL_TOUCH)
-static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event, void *user_data) {
+static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event) {
   (void)recognizer;
-  (void)user_data;
   if (event == RecognizerEvent_Completed) {
     prv_dismiss();
   }
 }
 
-static void prv_swipe_handler(const Recognizer *recognizer, RecognizerEvent event,
-                              void *user_data) {
-  (void)user_data;
+static void prv_swipe_handler(const Recognizer *recognizer, RecognizerEvent event) {
   if (event == RecognizerEvent_Completed &&
       swipe_recognizer_get_direction(recognizer) == SwipeDirection_Right) {
     prv_dismiss();
