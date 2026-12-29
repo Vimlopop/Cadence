@@ -69,6 +69,7 @@ If mobile file sharing ever acts up, you can push the `.pbw` straight from a com
 2. Go to the **Apps** tab and find **Cadence**.
 3. Tap the **Settings gear icon** (⚙️) next to Cadence.
 4. Customize anything you like:
+   - On touch-enabled Pebbles, turn off **Watch Controls → Touch input** to use only the physical buttons in Cadence. Touch is on by default.
    - Tap a **Quick Add Template** button (`+ Morning`, `+ Deep Work`, `+ Workout`, `+ Evening`, `+ Custom`) to add a new routine in one tap.
    - Tap any routine card to expand and edit its **name**, **theme color**, **steps**, and **durations**.
    - Flip **Auto-start on schedule** ON, pick a **Start Time**, and tap the **Repeat Days** (`S M T W T F S`, or quick-select `All` / `Wkday` / `Wkend`).

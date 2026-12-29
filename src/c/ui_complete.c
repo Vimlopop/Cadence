@@ -129,13 +129,9 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
 
 #if PBL_DISPLAY_WIDTH >= 200
   graphics_context_set_text_color(ctx, PBL_IF_COLOR_ELSE(GColorDarkGray, GColorBlack));
-#if defined(PBL_TOUCH)
-  const char *close_hint = touch_service_is_enabled()
+  const char *close_hint = model_touch_enabled()
                                ? "Tap or SELECT to finish"
                                : "Press SELECT to finish";
-#else
-  const char *close_hint = "Press SELECT to finish";
-#endif
   graphics_draw_text(ctx,
                      close_hint,
                      fonts_get_system_font(FONT_KEY_GOTHIC_14),
@@ -160,13 +156,13 @@ static void prv_close(ClickRecognizerRef rec, void *ctx) {
 #if defined(PBL_TOUCH)
 static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event) {
   (void)recognizer;
-  if (event == RecognizerEvent_Completed) {
+  if (event == RecognizerEvent_Completed && model_touch_enabled()) {
     prv_dismiss();
   }
 }
 
 static void prv_swipe_handler(const Recognizer *recognizer, RecognizerEvent event) {
-  if (event == RecognizerEvent_Completed &&
+  if (event == RecognizerEvent_Completed && model_touch_enabled() &&
       swipe_recognizer_get_direction(recognizer) == SwipeDirection_Right) {
     prv_dismiss();
   }

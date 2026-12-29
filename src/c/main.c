@@ -7,6 +7,13 @@
 
 static void prv_on_sync_complete(uint8_t routine_count) {
   (void)routine_count;
+#if defined(PBL_TOUCH)
+  app_touch_navigation_enable(model_get()->touch_enabled);
+  Window *window = window_stack_get_top_window();
+  if (window) {
+    layer_mark_dirty(window_get_root_layer(window));
+  }
+#endif
   char wbuf[20];
   if (wakeup_mgr_format_next(wbuf, sizeof(wbuf))) {
     char toast[28];
@@ -31,7 +38,7 @@ static void prv_wakeup_handler(WakeupId id, int32_t cookie) {
 static void prv_init(void) {
   model_load();
 #if defined(PBL_TOUCH)
-  app_touch_navigation_enable(true);
+  app_touch_navigation_enable(model_get()->touch_enabled);
 #endif
   comms_init(prv_on_sync_complete);
   wakeup_service_subscribe(prv_wakeup_handler);
