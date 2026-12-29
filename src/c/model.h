@@ -11,6 +11,7 @@
 #define PERSIST_KEY_VERSION 1
 #define PERSIST_KEY_COUNT 2
 #define PERSIST_KEY_STATS 3
+#define PERSIST_KEY_TOUCH_ENABLED 4
 #define PERSIST_KEY_ROUTINE_BASE 10
 #define MODEL_SCHEMA_VERSION 1
 
@@ -50,12 +51,14 @@ typedef char stats_size_check[(sizeof(RoutineStats) * MAX_ROUTINES <= PERSIST_DA
 #endif
 
 typedef struct {
+  bool touch_enabled;
   uint8_t routine_count;
   Routine routines[MAX_ROUTINES];
   RoutineStats stats[MAX_ROUTINES];
 } AppModel;
 
 AppModel *model_get(void);
+bool model_touch_enabled(void);
 void model_load(void);
 void model_save_routines(void);
 void model_save_stats(void);

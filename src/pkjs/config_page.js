@@ -8,7 +8,7 @@ function safeJsonForScript(obj) {
     .replace(/\u2029/g, '\\u2029');
 }
 
-function buildConfigHtml(initialConfig) {
+function buildConfigHtml(initialConfig, showTouch) {
   var css = [
     '*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}',
     'body{margin:0;padding:0 0 88px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;font-size:15px}',
@@ -273,7 +273,7 @@ function buildConfigHtml(initialConfig) {
     '      steps:steps',
     '    });',
     '  }',
-    '  var payload={nextId:state.nextId||10,routines:clean};',
+    '  var payload={nextId:state.nextId||10,touchEnabled:state.touchEnabled!==false,routines:clean};',
     '  document.location="pebblejs://close#"+encodeURIComponent(JSON.stringify(payload));',
     '}',
     'renderPresets();render();'
@@ -291,6 +291,11 @@ function buildConfigHtml(initialConfig) {
     '<p>Build daily habits &amp; auto-start routines. Saved settings sync right to your watch.</p></div>',
     '<div class="wrap">',
     '<div id="errBox" class="err"></div>',
+    showTouch === false ? '' :
+      '<div class="sec-lbl">WATCH CONTROLS</div>' +
+      '<label class="card card-top sw"><input type="checkbox"' +
+      (initialConfig.touchEnabled === false ? '' : ' checked') +
+      ' onchange="state.touchEnabled=this.checked"><span>Touch input</span></label>',
     '<div class="sec-lbl">QUICK ADD TEMPLATE</div>',
     '<div id="presets" class="presets"></div>',
     '<div id="countLbl" class="sec-lbl"></div>',

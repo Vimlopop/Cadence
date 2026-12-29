@@ -183,7 +183,7 @@ static void prv_handle_sync_routine(DictionaryIterator *iter) {
           (int)idx, r->name, (int)r->step_count);
 }
 
-static void prv_handle_sync_commit(void) {
+static void prv_handle_sync_commit(DictionaryIterator *iter) {
   if (!s_sync_active) {
     return;
   }
@@ -198,6 +198,10 @@ static void prv_handle_sync_commit(void) {
     }
   }
 
+  Tuple *touch = dict_find(iter, MESSAGE_KEY_TOUCH_ENABLED);
+  if (touch) {
+    model_get()->touch_enabled = prv_tuple_to_int(touch) != 0;
+  }
   model_replace_routines(compact, out_count);
   wakeup_mgr_reschedule_all(false);
   vibes_short_pulse();
@@ -223,7 +227,7 @@ static void prv_inbox_received(DictionaryIterator *iter, void *context) {
       prv_handle_sync_routine(iter);
       break;
     case MSG_TYPE_SYNC_COMMIT:
-      prv_handle_sync_commit();
+      prv_handle_sync_commit(iter);
       break;
     default:
       break;

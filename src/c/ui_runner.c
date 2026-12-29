@@ -397,29 +397,17 @@ static void prv_canvas_update(Layer *layer, GContext *ctx) {
     status_text = "+1 min added";
     status_color = PBL_IF_COLOR_ELSE(GColorCobaltBlue, GColorBlack);
   } else if (s_step_duration == 0) {
-#if defined(PBL_TOUCH)
-    status_text = touch_service_is_enabled() ? "Tap check or SELECT" : "Press SELECT when done";
-#else
-    status_text = "Press SELECT when done";
-#endif
+    status_text = model_touch_enabled() ? "Tap check or SELECT" : "Press SELECT when done";
   } else if (s_timer_done) {
-#if defined(PBL_TOUCH)
     status_text = r->auto_advance
                       ? "Next step..."
-                      : (touch_service_is_enabled() ? "Done! Tap or SELECT" : "Done! Press SELECT");
-#else
-    status_text = r->auto_advance ? "Next step..." : "Done! Press SELECT";
-#endif
+                      : (model_touch_enabled() ? "Done! Tap or SELECT" : "Done! Press SELECT");
     status_color = PBL_IF_COLOR_ELSE(GColorIslamicGreen, GColorBlack);
   } else if (s_paused) {
     status_text = "PAUSED";
     status_color = PBL_IF_COLOR_ELSE(GColorChromeYellow, GColorBlack);
   } else {
-#if defined(PBL_TOUCH)
-    status_text = touch_service_is_enabled() ? "Tap: pause | SEL: done" : "Hold SEL: +1m";
-#else
-    status_text = "Hold SEL: +1m";
-#endif
+    status_text = model_touch_enabled() ? "Tap: pause | SEL: done" : "Hold SEL: +1m";
   }
 
   graphics_context_set_text_color(ctx, status_color);
@@ -510,7 +498,7 @@ static void prv_down_click(ClickRecognizerRef rec, void *ctx) {
 
 #if defined(PBL_TOUCH)
 static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event) {
-  if (event != RecognizerEvent_Completed || !s_window) {
+  if (event != RecognizerEvent_Completed || !s_window || !model_touch_enabled()) {
     return;
   }
   GPoint pt = tap_recognizer_get_tap_point(recognizer);
@@ -544,7 +532,7 @@ static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event)
 }
 
 static void prv_swipe_handler(const Recognizer *recognizer, RecognizerEvent event) {
-  if (event != RecognizerEvent_Completed) {
+  if (event != RecognizerEvent_Completed || !model_touch_enabled()) {
     return;
   }
   SwipeDirection dir = swipe_recognizer_get_direction(recognizer);

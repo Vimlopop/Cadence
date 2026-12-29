@@ -14,6 +14,7 @@ static void prv_set_step(Routine *r, uint8_t idx, const char *name, uint16_t dur
 
 static void prv_load_defaults(void) {
   memset(&s_model, 0, sizeof(s_model));
+  s_model.touch_enabled = true;
   s_model.routine_count = 3;
 
   /* 1. Morning Routine (auto-start 07:00 everyday, Amber) */
@@ -76,6 +77,14 @@ AppModel *model_get(void) {
   return &s_model;
 }
 
+bool model_touch_enabled(void) {
+#if defined(PBL_TOUCH)
+  return model_get()->touch_enabled && touch_service_is_enabled();
+#else
+  return false;
+#endif
+}
+
 void model_load(void) {
   memset(&s_model, 0, sizeof(s_model));
   s_loaded = true;
@@ -91,6 +100,8 @@ void model_load(void) {
     return;
   }
 
+  s_model.touch_enabled = !persist_exists(PERSIST_KEY_TOUCH_ENABLED) ||
+                          persist_read_bool(PERSIST_KEY_TOUCH_ENABLED);
   int count = persist_read_int(PERSIST_KEY_COUNT);
   if (count < 0) {
     count = 0;
@@ -146,6 +157,7 @@ void model_load(void) {
 void model_save_routines(void) {
   persist_write_int(PERSIST_KEY_VERSION, MODEL_SCHEMA_VERSION);
   persist_write_int(PERSIST_KEY_COUNT, (int32_t)s_model.routine_count);
+  persist_write_bool(PERSIST_KEY_TOUCH_ENABLED, s_model.touch_enabled);
   for (uint8_t i = 0; i < MAX_ROUTINES; i++) {
     uint32_t key = (uint32_t)(PERSIST_KEY_ROUTINE_BASE + i);
     if (i < s_model.routine_count) {

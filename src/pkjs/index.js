@@ -19,6 +19,7 @@ var syncInFlight = false;
 function getDefaultConfig() {
   return {
     nextId: 4,
+    touchEnabled: true,
     routines: [
       {
         id: 1,
@@ -165,6 +166,7 @@ function buildSyncQueue(cfg) {
 
   var commitMsg = {};
   commitMsg[keys.MSG_TYPE] = MSG_TYPE_SYNC_COMMIT;
+  commitMsg[keys.TOUCH_ENABLED] = cfg.touchEnabled === false ? 0 : 1;
   queue.push(commitMsg);
 
   return queue;
@@ -235,7 +237,8 @@ Pebble.addEventListener('appmessage', function(e) {
 
 Pebble.addEventListener('showConfiguration', function() {
   var cfg = loadConfig();
-  var html = configPage.buildConfigHtml(cfg);
+  var watch = Pebble.getActiveWatchInfo && Pebble.getActiveWatchInfo();
+  var html = configPage.buildConfigHtml(cfg, !watch || watch.platform !== 'basalt');
   Pebble.openURL('data:text/html;charset=utf-8,' + encodeURIComponent(html));
 });
 

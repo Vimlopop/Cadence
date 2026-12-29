@@ -31,7 +31,8 @@
       "ROUTINE_MIN",
       "ROUTINE_DAYS",
       "ROUTINE_AUTO_ADVANCE",
-      "ROUTINE_STEPS_PACKED"
+      "ROUTINE_STEPS_PACKED",
+      "TOUCH_ENABLED"
     ],
     "resources": {
       "media": [

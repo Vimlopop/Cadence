@@ -247,7 +247,7 @@ static void prv_down_click(ClickRecognizerRef rec, void *ctx) {
 
 #if defined(PBL_TOUCH)
 static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event) {
-  if (event != RecognizerEvent_Completed || s_snoozed || !s_window) {
+  if (event != RecognizerEvent_Completed || s_snoozed || !s_window || !model_touch_enabled()) {
     return;
   }
   GPoint pt = tap_recognizer_get_tap_point(recognizer);
@@ -275,7 +275,7 @@ static void prv_tap_handler(const Recognizer *recognizer, RecognizerEvent event)
 }
 
 static void prv_swipe_handler(const Recognizer *recognizer, RecognizerEvent event) {
-  if (event != RecognizerEvent_Completed || s_snoozed) {
+  if (event != RecognizerEvent_Completed || s_snoozed || !model_touch_enabled()) {
     return;
   }
   SwipeDirection dir = swipe_recognizer_get_direction(recognizer);
